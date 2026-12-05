@@ -2121,3 +2121,167 @@ body, .portfolio {
   .hero, .about-section, .projects-section, .internships-section,
   .certifications-section { background: #0a1728 !important; }
 }
+
+/* ==========================================================
+   FULL-WIDTH PORTFOLIO + FULL-SCREEN HERO
+   Add this at the VERY END of Home.css
+   ========================================================== */
+
+/* Use more of the available screen width */
+.section-container {
+  width: min(1500px, 90%) !important;
+  max-width: 1500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Full-screen hero */
+.hero {
+  width: min(1500px, 90%) !important;
+  max-width: 1500px;
+  min-height: calc(100vh - 90px);
+  min-height: calc(100svh - 90px);
+  margin-left: auto;
+  margin-right: auto;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+
+  gap: clamp(35px, 5vw, 85px);
+  padding-top: clamp(55px, 7vh, 90px);
+  padding-bottom: clamp(55px, 7vh, 90px);
+}
+
+/* Give the hero text more room */
+.hero-content {
+  width: 100%;
+  max-width: 760px;
+  min-width: 0;
+}
+
+/* Responsive heading */
+.hero h1 {
+  font-size: clamp(42px, 5.2vw, 76px);
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+/* Description readability */
+.hero-description {
+  max-width: 700px;
+  font-size: clamp(14px, 1.1vw, 17px);
+  line-height: 1.9;
+}
+
+/* Make the developer illustration larger */
+.hero-visual {
+  width: 100%;
+  min-width: 0;
+  min-height: 520px;
+}
+
+.developer-card {
+  width: min(100%, 560px);
+}
+
+.editor-code {
+  padding: 30px 22px;
+}
+
+.editor-code p {
+  font-size: clamp(11px, 1vw, 14px);
+}
+
+/* Keep floating cards inside the visual area */
+.floating-java {
+  left: 0;
+}
+
+.floating-react {
+  right: 0;
+}
+
+/* Full-width content on large displays */
+@media (min-width: 1600px) {
+  .section-container {
+    width: 88% !important;
+  }
+
+  .hero {
+    width: 88% !important;
+    gap: 75px;
+  }
+}
+
+/* Laptop */
+@media (max-width: 1100px) {
+  .section-container {
+    width: 92% !important;
+  }
+
+  .hero {
+    width: 92% !important;
+    gap: 30px;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 5vw, 60px);
+  }
+
+  .hero-visual {
+    min-height: 420px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+  .hero {
+    width: 90% !important;
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+
+  .hero-content {
+    max-width: 720px;
+  }
+
+  .hero-visual {
+    min-height: 450px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .section-container {
+    width: 90% !important;
+  }
+
+  .hero {
+    width: 90% !important;
+    min-height: auto;
+    padding-top: 50px;
+    padding-bottom: 50px;
+    gap: 25px;
+  }
+
+  .hero h1 {
+    font-size: clamp(37px, 10vw, 46px);
+    letter-spacing: -1.8px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .hero-visual {
+    min-height: 350px;
+  }
+
+  .developer-card {
+    width: 95%;
+  }
+}
